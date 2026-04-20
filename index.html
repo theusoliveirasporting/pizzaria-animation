@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slice Town - Restaurant Website</title>
+  <meta name="description" content="Slice Town — Hot Slices. Big Bites. No Regrets. Order the best pizza in town for pickup or delivery.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAV CHECKER -->
+  <div class="nav-checker"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar fade-in">
+    <div class="nav-container" style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 40px;">
+      
+      <!-- Left Links -->
+      <div class="nav-desktop-links left" style="display: flex; gap: 40px;">
+        <a href="#" class="btn-nav-small">Home</a>
+        <a href="#about-us" class="btn-nav-small alt">About us</a>
+      </div>
+      
+      <!-- Central Logo -->
+      <a href="#" class="nav-logo-link">
+        <img src="https://framerusercontent.com/images/YuRHdEkWRtjYkQnF4dSImfFAE.svg?width=100&height=100" alt="Brand Logo" class="nav-logo" style="width:100px;">
+      </a>
+
+      <!-- Right Links -->
+      <div class="nav-desktop-links right" style="display: flex; gap: 40px;">
+        <a href="#menu" class="btn-nav-small">Menu</a>
+        <a href="#reservation" class="btn-nav-small alt">Reservation</a>
+      </div>
+      
+      <!-- Hamburger Menu (Mobile Only) -->
+      <button class="nav-hamburger" aria-label="Menu" onclick="toggleMobileMenu()">
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" id="mobile-menu">
+    <div class="mobile-menu-header">
+      <img src="https://framerusercontent.com/images/YuRHdEkWRtjYkQnF4dSImfFAE.svg" alt="Brand Logo" class="mobile-logo">
+      <button class="mobile-menu-close" onclick="toggleMobileMenu()" aria-label="Close Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    
+    <div class="mobile-menu-links">
+      <a href="#" class="mobile-link active" onclick="toggleMobileMenu()">Home</a>
+      <a href="#about-us" class="mobile-link" onclick="toggleMobileMenu()">About us</a>
+      <a href="#menu" class="mobile-link" onclick="toggleMobileMenu()">Menu</a>
+      <a href="#reservation" class="mobile-link" onclick="toggleMobileMenu()">Reservation</a>
+    </div>
+  </div>
+
+  <!-- HERO SCROLL CONTAINER (For Sticky Effect) -->
+  <div class="hero-scroll-container">
+    <header class="hero">
+      <div class="hero-huge-text">
+         <h1 class="hero-text-top">REPEAT WITH</h1>
+         <h1 class="hero-text-bottom">BITES. NO REGRETS</h1>
+      </div>
+      
+      <!-- Vector decorations behind -->
+      <img src="https://framerusercontent.com/images/VCnnsUZEiCbzlhmIH7Y8ZYSpaA.png?width=395&height=434" class="hero-veg-left" style="position: absolute; left: 10%; top: 20%; max-width: 250px; z-index: 1;">
+      <img src="https://framerusercontent.com/images/dzJQBNXTPrj85SNmAaSaWDiVeTk.png?width=498&height=407" class="hero-veg-right" style="position: absolute; right: 10%; bottom: 20%; max-width: 300px; z-index: 1;">
+  
+      <!-- Extra hero vegetables -->
+      <img src="https://framerusercontent.com/images/CicOFYwqy06kkrtQ5fmwe8BRo.png?width=259&height=254" class="hero-veg-extra anim-float" style="position: absolute; left: 3%; bottom: 30%; max-width: 130px; z-index: 1; opacity: 0.8;">
+      <img src="https://framerusercontent.com/images/T51LfrJWjdIfxqz946LMkeM8.png?width=392&height=302" class="hero-veg-extra anim-float-reverse" style="position: absolute; right: 3%; top: 15%; max-width: 160px; z-index: 1; opacity: 0.8;">
+
+      <div class="hero-images">
+        <div class="pizza-hand-wrapper">
+          <img src="https://framerusercontent.com/images/NzOX0DiiIPMTOlnQ1Jg1uBLolE.png?width=1920&height=729" alt="Big Pizza Slice" class="hero-img-pizza">
+          <img src="https://framerusercontent.com/images/gGIsm5PPowFM8rqpltxZMzH8Y.png?width=1920&height=729" alt="Hand String Cheese" class="hero-hand-pizza">
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- CHECKERED DIVIDER -->
+  <div class="checker-divider"></div>
+
+  <!-- ABOUT US SECTION -->
+  <section id="about-us" class="about" style="position: relative; padding: 100px 0; background-color: var(--color-light); overflow: hidden;">
+    
+    <!-- Decorative floating items -->
+    <img src="https://framerusercontent.com/images/VCnnsUZEiCbzlhmIH7Y8ZYSpaA.png?width=395&height=434" class="about-veg-mushroom anim-float" style="position: absolute; left: 5%; top: 10%; width: 150px; z-index: 1;">
+    <img src="https://framerusercontent.com/images/dzJQBNXTPrj85SNmAaSaWDiVeTk.png?width=498&height=407" class="about-veg-tomato anim-float-reverse" style="position: absolute; right: 5%; bottom: 10%; width: 200px; z-index: 1;">
+    <img src="https://framerusercontent.com/images/Zt0rn2nHx1FgaxQwQZls9YLbVs.png?width=462&height=407" class="sticker-veg anim-float" style="position: absolute; right: 12%; top: 5%; width: 100px; z-index: 1; opacity: 0.6;">
+
+    <div class="container fade-up" style="display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 2;">
+      <div class="text-center" style="max-width: 900px;">
+        <h2 style="font-size: clamp(2.5rem, 6vw, 5rem); margin-bottom: 30px;">Where Every Perfect Slice Tells a Story</h2>
+        <p style="font-size: 1.4rem; color: #3D2101; line-height: 1.6; max-width: 750px; margin: 0 auto; padding-bottom: 50px;">
+          Our ingredients are fresh, our ovens are hot, and our team is fired up to serve you the best pies in town. From classic Margheritas to loaded flavor bombs, every pizza is made with intention, fun, and a little pizza magic. We believe pizza is more than food, it's a celebration.
+        </p>
+      </div>
+
+      <!-- Action Buttons Row -->
+      <div class="about-action-btns" style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-top: 50px;">
+        <a href="#order" class="btn-nav-small" style="background-color: #FAB037;">Order Now <span style="font-weight: normal; margin-left: 5px;">+</span></a>
+        
+        <a href="https://www.ubereats.com/" target="_blank" class="btn-nav-small alt" style="display: flex; align-items: center; gap: 10px; margin: 0 auto;">
+          Order on - <img src="https://framerusercontent.com/images/NgumlGHd9nxRyfI93Vo28WoP6o.svg?width=121&height=20" alt="UberEats" style="height: 18px;">
+        </a>
+
+        <!-- Invisible spacer to balance the "Order Now" on the left -->
+        <div class="about-action-spacer" style="width: 200px; height: 1px;"></div>
+      </div>
+    </div>
+
+    <!-- Scrapbook Gallery -->
+    <div class="gallery-scrapbook fade-up">
+      <img src="https://framerusercontent.com/images/QNy9roZ3fNkJI9xBfhrAqCKX3pw.jpg?width=800&height=900" class="scrap-img zoom-in" alt="Gallery" style="transform: rotate(7deg); width: 220px; border-radius: 10px;">
+      <img src="https://framerusercontent.com/images/qFvPYUKsh3Oy1M8m3N2w9BtzdA.jpg?width=800&height=900" class="scrap-img zoom-in" alt="Gallery" style="transform: rotate(-12deg); width: 220px; border-radius: 10px;">
+      <img src="https://framerusercontent.com/images/vMeTPGVJqvf2WM9CaWZnIquJk0Q.jpg?width=800&height=550" class="scrap-img zoom-in" alt="Gallery" style="transform: rotate(5deg); width: 220px; border-radius: 10px;">
+      <img src="https://framerusercontent.com/images/ElmrFn4YVo4WYoAEsfo6Cst6TCs.jpg?width=800&height=970" class="scrap-img zoom-in" alt="Gallery" style="transform: rotate(-8deg); width: 220px; border-radius: 10px;">
+      <img src="https://framerusercontent.com/images/e9s73Uf7bC0EokFDBxuJ4Qq2I.jpg?width=800&height=800" class="scrap-img zoom-in" alt="Gallery" style="transform: rotate(10deg); width: 220px; border-radius: 10px;">
+      <img src="https://framerusercontent.com/images/fiQyHJ21jb2X6f7JhTK7WdA0vTM.jpg?width=800&height=1000" class="scrap-img zoom-in" alt="Gallery" style="transform: rotate(-4deg); width: 220px; border-radius: 10px;">
+    </div>
+  </section>
+
+  <!-- CHECKERED DIVIDER -->
+  <div class="checker-divider"></div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-container" style="background: #3D2101; padding: 20px 0; border-top: 4px solid #000; border-bottom: 4px solid #000;">
+    <div class="marquee-content">
+      <div class="marquee-item" style="color: #FAB037; font-family: var(--font-heading);">🍕 FRESH INGREDIENTS</div>
+      <div class="marquee-item" style="color: #FAB037; font-family: var(--font-heading);">🔥 HOT SLICES</div>
+      <div class="marquee-item" style="color: #FAB037; font-family: var(--font-heading);">🥤 COLD DRINKS</div>
+      <div class="marquee-item" style="color: #FAB037; font-family: var(--font-heading);">📍 BEST IN TOWN</div>
+      <div class="marquee-item" style="color: #FAB037; font-family: var(--font-heading);">🍕 FRESH INGREDIENTS</div>
+      <div class="marquee-item" style="color: #FAB037; font-family: var(--font-heading);">🔥 HOT SLICES</div>
+      <div class="marquee-item" style="color: #FAB037; font-family: var(--font-heading);">🥤 COLD DRINKS</div>
+      <div class="marquee-item" style="color: #FAB037; font-family: var(--font-heading);">📍 BEST IN TOWN</div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MENU SECTION — FULL CONTENT (4 CATEGORIES) -->
+  <!-- ============================================ -->
+  <section id="menu" class="menu-section" style="background-color: #3D2101; color: #fbeed2; padding: 100px 0; position: relative; overflow: hidden;">
+    
+    <!-- Decorative Vegetables -->
+    <img src="https://framerusercontent.com/images/dzJQBNXTPrj85SNmAaSaWDiVeTk.png?width=498&height=407" class="sticker-veg anim-float" style="position: absolute; right: -50px; top: 120px; width: 220px; opacity: 0.15; z-index: 0;">
+    <img src="https://framerusercontent.com/images/8R2uSDjBAGxNlPizm02oUFuzGU.png?width=330&height=316" class="sticker-veg anim-float-reverse" style="position: absolute; left: -40px; bottom: 200px; width: 180px; opacity: 0.15; z-index: 0;">
+
+    <div class="container fade-up" style="position: relative; z-index: 1;">
+      <h2 style="font-size: clamp(3rem, 8vw, 6rem); color: #FAB037; text-align: center; margin-bottom: 80px;">Pizza Lovers Choice</h2>
+      
+      <div class="menu-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 60px 80px;">
+        
+        <!-- ======= VEG PIZZAS ======= -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(250, 176, 55, 0.1); padding: 15px 20px; border-radius: 5px; margin-bottom: 30px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+               <div style="width: 18px; height: 18px; border-radius: 50%; background-color: #00ff00; border: 2px solid #000; box-shadow: -1px 1px 0px #000;"></div>
+               <h3 style="font-size: 1.5rem; color: #fbeed2; margin: 0; font-family: var(--font-heading);">Veg Pizzas</h3>
+            </div>
+            <div style="font-weight: 600; font-size: 0.95rem; color: #fbeed2; display: flex; gap: 25px;">
+              <span>Regular</span><span>Large</span>
+            </div>
+          </div>
+
+          <div class="menu-items">
+            <!-- Margherita Magic -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Margherita Magic</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">A classic with tomato sauce, mozzarella, and golden thin crust.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$7.99</span>
+                <span>$10.99</span>
+              </div>
+            </div>
+            <!-- Farmhouse Crunch -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Farmhouse Crunch</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Mushrooms, bell peppers, olives, and onions on a cheesy crust.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$8.99</span>
+                <span>$11.99</span>
+              </div>
+            </div>
+            <!-- Paneer Tandoori Twist -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Paneer Tandoori Twist</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Spiced paneer with onions, capsicum, and tikka sauce on a thin crust.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$7.49</span>
+                <span>$9.49</span>
+              </div>
+            </div>
+            <!-- Cheesy Corn Carnival -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Cheesy Corn Carnival</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Mushrooms, sweet corn, jalapeños, olives, and melted cheese.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$6.99</span>
+                <span>$9.49</span>
+              </div>
+            </div>
+            <!-- Spicy Veggie Volcano -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Spicy Veggie Volcano</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">A fiery mix of peppers, onions, jalapeños, and molten cheese.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$4.99</span>
+                <span>$6.99</span>
+              </div>
+            </div>
+            <!-- Italian Garden Delight -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Italian Garden Delight</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Tomatoes, zucchini, olives, and basil drizzled with olive oil.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$3.99</span>
+                <span>$7.99</span>
+              </div>
+            </div>
+            <!-- Green Goodness -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Green Goodness</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Spinach, broccoli, zucchini, and herbs on a wholesome thin crust.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$8.49</span>
+                <span>$10.49</span>
+              </div>
+            </div>
+            <!-- Mexi-Corn Fiesta -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Mexi-Corn Fiesta</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Corn, capsicum, onions, jalapeños, and olives with salsa sauce.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$6.49</span>
+                <span>$8.49</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======= NON-VEG PIZZAS ======= -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(250, 176, 55, 0.1); padding: 15px 20px; border-radius: 5px; margin-bottom: 30px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+               <div style="width: 18px; height: 18px; border-radius: 50%; background-color: #ff0000; border: 2px solid #000; box-shadow: -1px 1px 0px #000;"></div>
+               <h3 style="font-size: 1.5rem; color: #fbeed2; margin: 0; font-family: var(--font-heading);">Non-Veg Pizzas</h3>
+            </div>
+            <div style="font-weight: 600; font-size: 0.95rem; color: #fbeed2; display: flex; gap: 25px;">
+              <span>Regular</span><span>Large</span>
+            </div>
+          </div>
+
+          <div class="menu-items">
+            <!-- Pepperoni Powerhouse -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Pepperoni Powerhouse</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Layers of pepperoni with mozzarella and marinara on the crust.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$10.99</span>
+                <span>$12.99</span>
+              </div>
+            </div>
+            <!-- BBQ Chicken Melt -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">BBQ Chicken Melt</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Grilled chicken with BBQ sauce, onions, and gooey mozzarella.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$6.49</span>
+                <span>$9.99</span>
+              </div>
+            </div>
+            <!-- Tandoori Chicken Blaze -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Tandoori Chicken Blaze</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Chicken tikka with onions, capsicum, and smoky spices.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$9.49</span>
+                <span>$11.49</span>
+              </div>
+            </div>
+            <!-- Meat Lovers Supreme -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Meat Lovers Supreme</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Pepperoni, sausage, chicken, and ham with melted cheese.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$7.49</span>
+                <span>$9.49</span>
+              </div>
+            </div>
+            <!-- Peri Peri Chicken Punch -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Peri Peri Chicken Punch</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Chicken tossed in peri peri sauce with onions for flavor.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$3.99</span>
+                <span>$7.49</span>
+              </div>
+            </div>
+            <!-- Spicy Chicken Keema Delight -->
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Spicy Chicken Keema Delight</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Minced chicken keema with jalapeños, herbs, and melted cheese.</p>
+              </div>
+              <div style="display: flex; gap: 20px; font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px; white-space: nowrap;">
+                <span>$6.49</span>
+                <span>$11.49</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======= ADD-ONS ======= -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(250, 176, 55, 0.1); padding: 15px 20px; border-radius: 5px; margin-bottom: 30px;">
+            <h3 style="font-size: 1.5rem; color: #fbeed2; margin: 0; font-family: var(--font-heading);">Add-ons</h3>
+            <div style="font-weight: 600; font-size: 0.95rem; color: #fbeed2;">
+              <span>Price</span>
+            </div>
+          </div>
+
+          <div class="menu-items">
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Extra Cheese</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Double the cheesy indulgence on your favorite pizza.</p>
+              </div>
+              <div style="font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px;">$1.99</div>
+            </div>
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Garlic Dip</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Creamy garlic dip that's smooth, rich, and flavorful.</p>
+              </div>
+              <div style="font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px;">$2.99</div>
+            </div>
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Chili Flakes & Oregano Pack</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Zesty mix of chili flakes and oregano.</p>
+              </div>
+              <div style="font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px;">$0.99</div>
+            </div>
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Stuffed Crust Upgrade</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Cheesy stuffed-crust baked to perfection.</p>
+              </div>
+              <div style="font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px;">$3.99</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======= DESSERTS ======= -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(250, 176, 55, 0.1); padding: 15px 20px; border-radius: 5px; margin-bottom: 30px;">
+            <h3 style="font-size: 1.5rem; color: #fbeed2; margin: 0; font-family: var(--font-heading);">Desserts</h3>
+            <div style="font-weight: 600; font-size: 0.95rem; color: #fbeed2;">
+              <span>Price</span>
+            </div>
+          </div>
+
+          <div class="menu-items">
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Choco Lava Slice</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Decadent slice with molten chocolate lava at the center.</p>
+              </div>
+              <div style="font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px;">$4.99</div>
+            </div>
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Mini Nutella Pizza</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Crispy mini pizza topped with smooth Nutella spread.</p>
+              </div>
+              <div style="font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px;">$2.99</div>
+            </div>
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Tiramisu Jar</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Creamy tiramisu layers in a jar, dusted with cocoa powder.</p>
+              </div>
+              <div style="font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px;">$3.99</div>
+            </div>
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Classic Cheesecake</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Smooth, creamy cheesecake topped with a hint of vanilla.</p>
+              </div>
+              <div style="font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px;">$5.99</div>
+            </div>
+            <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px;">
+              <div style="flex: 1;">
+                <h4 style="font-size: 1.3rem; margin: 0;">Brownie Fudge Delight</h4>
+                <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 4px;">Rich chocolate brownie layered with gooey fudge and nuts.</p>
+              </div>
+              <div style="font-weight: bold; color: #FAB037; font-size: 1.1rem; margin-left: 20px;">$4.49</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP PICKS GRID -->
+  <section class="top-picks" style="background-color: #fbeed2; padding: 100px 0;">
+    <div class="container fade-up">
+      <h2 style="font-size: clamp(2rem, 6vw, 3.5rem); text-align: center; margin-bottom: 40px; color: #3D2101;">Delicious Top Picks<br>From Our Oven</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 20px;">
+        
+        <!-- Card 1 -->
+        <div class="product-card zoom-in" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <div style="position: relative; width: 100%; margin-bottom: 15px;">
+            <img src="https://framerusercontent.com/images/DFCIPAKJFLS81mBnG1q1sIw.jpg?scale-down-to=512&width=600&height=600" alt="Spicy peri peri paneer" style="width: 100%; border-radius: 20px; border: 3px solid #000; box-shadow: -6px 6px 0px #000; display: block;">
+            <a href="https://www.ubereats.com/" target="_blank" class="btn-nav-small" style="position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); background: #FAB037; text-decoration: none; color: black; padding: 8px 24px; font-size: 1rem; white-space: nowrap; border-radius: 10px;">Order now</a>
+          </div>
+          <h4 style="font-size: 1.2rem; margin-top: 15px; margin-bottom: 5px; color: #000;">Spicy peri<br>peri paneer</h4>
+          <p style="font-weight: 500; font-size: 0.95rem; opacity: 0.8; color: #000;">R - $8 &nbsp;|&nbsp; L - $12</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="product-card zoom-in" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <div style="position: relative; width: 100%; margin-bottom: 15px;">
+            <!-- Badge -->
+            <div style="position: absolute; top: -10px; left: -10px; background: #ff0000; color: white; font-family: var(--font-heading); font-size: 0.8rem; padding: 8px; border-radius: 50%; border: 2px dashed #ff0000; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transform: rotate(-15deg); z-index: 2; box-shadow: -2px 2px 0px rgba(0,0,0,0.2);">Hot</div>
+            
+            <img src="https://framerusercontent.com/images/mlLVA91IWvGZk1yDVsL4QHqwM.jpg?width=600&height=600" alt="Farmhouse supreme" style="width: 100%; border-radius: 20px; border: 3px solid #000; box-shadow: -6px 6px 0px #000; display: block;">
+            <a href="https://www.ubereats.com/" target="_blank" class="btn-nav-small" style="position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); background: #FAB037; text-decoration: none; color: black; padding: 8px 24px; font-size: 1rem; white-space: nowrap; border-radius: 10px;">Order now</a>
+          </div>
+          <h4 style="font-size: 1.2rem; margin-top: 15px; margin-bottom: 5px; color: #000;">Farmhouse<br>supreme</h4>
+          <p style="font-weight: 500; font-size: 0.95rem; opacity: 0.8; color: #000;">R - $16 &nbsp;|&nbsp; L - $20</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="product-card zoom-in" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <div style="position: relative; width: 100%; margin-bottom: 15px;">
+            <img src="https://framerusercontent.com/images/D8HYmgjL8oStOgmF4VSqDlqfZt4.jpg?width=600&height=600" alt="Triple cheese overload" style="width: 100%; border-radius: 20px; border: 3px solid #000; box-shadow: -6px 6px 0px #000; display: block;">
+            <a href="https://www.ubereats.com/" target="_blank" class="btn-nav-small" style="position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); background: #FAB037; text-decoration: none; color: black; padding: 8px 24px; font-size: 1rem; white-space: nowrap; border-radius: 10px;">Order now</a>
+          </div>
+          <h4 style="font-size: 1.2rem; margin-top: 15px; margin-bottom: 5px; color: #000;">Triple cheese<br>overload</h4>
+          <p style="font-weight: 500; font-size: 0.95rem; opacity: 0.8; color: #000;">R - $22 &nbsp;|&nbsp; L - $28</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="product-card zoom-in" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <div style="position: relative; width: 100%; margin-bottom: 15px;">
+            <img src="https://framerusercontent.com/images/QqSu6Sf5h7IubedU43KYgevWTfw.jpg?width=600&height=600" alt="BBQ chicken blaze" style="width: 100%; border-radius: 20px; border: 3px solid #000; box-shadow: -6px 6px 0px #000; display: block;">
+            <a href="https://www.ubereats.com/" target="_blank" class="btn-nav-small" style="position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); background: #FAB037; text-decoration: none; color: black; padding: 8px 24px; font-size: 1rem; white-space: nowrap; border-radius: 10px;">Order now</a>
+          </div>
+          <h4 style="font-size: 1.2rem; margin-top: 15px; margin-bottom: 5px; color: #000;">BBQ chicken<br>blaze</h4>
+          <p style="font-weight: 500; font-size: 0.95rem; opacity: 0.8; color: #000;">R - $36 &nbsp;|&nbsp; L - $44</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOT DEALS SECTION (Responsive Toggle) -->
+  <div class="deals-section" style="background: #fbeed2; padding: 40px 0 80px; position: relative;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; max-width: 1400px; padding: 0 40px;">
+      <h2 style="font-size: clamp(2.5rem, 6vw, 4.5rem); color: #3D2101; margin: 0; line-height: 1;">Hot Deals</h2>
+      
+      <!-- Buttons for Mobile Slider -->
+      <div class="deals-mobile-btns" style="display: none; gap: 10px;">
+        <button id="deal-prev" aria-label="Previous Deal" style="width: 45px; height: 45px; background: white; border: 3px solid transparent; border-radius: 12px; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0px 4px 10px rgba(0,0,0,0.05); transition: all 0.2s ease;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D2101" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button id="deal-next" aria-label="Next Deal" style="width: 45px; height: 45px; background: white; border: 3px solid transparent; border-radius: 12px; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0px 4px 10px rgba(0,0,0,0.05); transition: all 0.2s ease;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D2101" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+    
+    <!-- DESKTOP CONTINUOUS MARQUEE -->
+    <div class="deals-desktop-marquee fade-up" style="width: 100%; overflow: hidden; padding: 10px 0;">
+      <div class="deals-marquee-content" style="display: flex; gap: 30px; width: max-content; animation: marquee-horizontal 40s linear infinite;">
+        <div class="deal-item"><img src="https://framerusercontent.com/images/w2seyWECLekUnH8V5MgKGSKrik.png?width=1374&height=840" alt="Deal 1"></div>
+        <div class="deal-item"><img src="https://framerusercontent.com/images/CNoWYVM5BcOLOMLjyQvRJYdeE4.png?width=1344&height=840" alt="Deal 2"></div>
+        <div class="deal-item"><img src="https://framerusercontent.com/images/OXKBWb8wV5jnA4ROkax6X9sfYD0.jpg?width=1374&height=840" alt="Deal 3"></div>
+        <div class="deal-item"><img src="https://framerusercontent.com/images/w2seyWECLekUnH8V5MgKGSKrik.png?width=1374&height=840" alt="Deal 1"></div>
+        <div class="deal-item"><img src="https://framerusercontent.com/images/CNoWYVM5BcOLOMLjyQvRJYdeE4.png?width=1344&height=840" alt="Deal 2"></div>
+        <div class="deal-item"><img src="https://framerusercontent.com/images/OXKBWb8wV5jnA4ROkax6X9sfYD0.jpg?width=1374&height=840" alt="Deal 3"></div>
+      </div>
+    </div>
+
+    <!-- MOBILE SLIDER -->
+    <div class="deals-mobile-slider fade-up" style="display: none; width: 100%; overflow: hidden; padding: 10px 0;">
+      <div class="deals-slider-track" id="deals-slider-track" style="display: flex; gap: 20px; padding: 0 40px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none;">
+        <div class="deal-item" style="scroll-snap-align: center; flex: 0 0 auto; width: 85%; max-width: 450px;"><img src="https://framerusercontent.com/images/w2seyWECLekUnH8V5MgKGSKrik.png?width=1374&height=840" alt="Deal 1" style="width: 100%; border-radius: 20px;"></div>
+        <div class="deal-item" style="scroll-snap-align: center; flex: 0 0 auto; width: 85%; max-width: 450px;"><img src="https://framerusercontent.com/images/CNoWYVM5BcOLOMLjyQvRJYdeE4.png?width=1344&height=840" alt="Deal 2" style="width: 100%; border-radius: 20px;"></div>
+        <div class="deal-item" style="scroll-snap-align: center; flex: 0 0 auto; width: 85%; max-width: 450px;"><img src="https://framerusercontent.com/images/OXKBWb8wV5jnA4ROkax6X9sfYD0.jpg?width=1374&height=840" alt="Deal 3" style="width: 100%; border-radius: 20px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKERED DIVIDER -->
+  <div class="checker-divider"></div>
+
+  <!-- RESERVATION -->
+  <section id="reservation" class="reservation-section">
+    <div class="reservation-bg-overlay"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <div class="reservation-box fade-up">
+        <h2 class="reservation-title">Reserve a Table</h2>
+        
+        <form id="reservation-form" class="reservation-form-grid">
+           <div class="form-group">
+             <label>Full Name*</label>
+             <input type="text" placeholder="John Smith" required>
+           </div>
+           <div class="form-group">
+             <label>Phone number*</label>
+             <input type="tel" placeholder="(310) 555-1234" required>
+           </div>
+           <div class="form-group full-width">
+             <label>Email address*</label>
+             <input type="email" placeholder="john.smith@email.com" required>
+           </div>
+           <div class="form-group full-width">
+             <label>Number of guests*</label>
+             <select required>
+                <option value="" disabled selected>4 guests</option>
+                <option value="1">1 Person</option>
+                <option value="2">2 People</option>
+                <option value="3">3 People</option>
+                <option value="4">4 People</option>
+                <option value="5">5 People</option>
+                <option value="6+">6+ People</option>
+             </select>
+           </div>
+           <div class="form-group">
+             <label>Date*</label>
+             <input type="text" placeholder="dd/mm/aaaa" onfocus="(this.type='date')" required>
+           </div>
+           <div class="form-group">
+             <label>Time*</label>
+             <input type="text" placeholder="--:--" onfocus="(this.type='time')" required>
+           </div>
+           <div class="form-group full-width">
+             <label>Special requests</label>
+             <textarea placeholder="Window seat with birthday decoration" rows="3"></textarea>
+           </div>
+           <button type="submit" class="btn-reserve-submit full-width">Reserve Now</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO MOSAIC MARQUEE (between reservation & testimonials) -->
+  <div class="photo-mosaic-marquee">
+    <div class="photo-mosaic-track photo-mosaic-track--left">
+      <img src="https://framerusercontent.com/images/9o6LSw2mhI4hObQhlAox6VdnUxc.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/xWogbYTUwq5lNhA3fYlUvFlyIl4.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/uSCk0OPNXdsCWy31BnjGOm0co.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/9o6LSw2mhI4hObQhlAox6VdnUxc.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/xWogbYTUwq5lNhA3fYlUvFlyIl4.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/uSCk0OPNXdsCWy31BnjGOm0co.jpg?width=1001&height=1300" alt="CTA">
+    </div>
+    <div class="photo-mosaic-track photo-mosaic-track--right">
+      <img src="https://framerusercontent.com/images/PoiiEjxydogGMal8EAIFpxMXlX0.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/2URhN0QJZb9WpnYPtUpSSuZM.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/CfG9XxQhKVB4EUuDZjHiiyIWWFM.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/PoiiEjxydogGMal8EAIFpxMXlX0.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/2URhN0QJZb9WpnYPtUpSSuZM.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/CfG9XxQhKVB4EUuDZjHiiyIWWFM.jpg?width=1001&height=1300" alt="CTA">
+    </div>
+    <div class="photo-mosaic-track photo-mosaic-track--left">
+      <img src="https://framerusercontent.com/images/KclqRBMEjBj9p4uo4mIzvDotiM.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/PBgBQ6Omyp7j1ipdQGMsT8l9wM.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/8KnTZEAT4I2cUSiB9pSFHH7DPA.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/KclqRBMEjBj9p4uo4mIzvDotiM.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/PBgBQ6Omyp7j1ipdQGMsT8l9wM.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/8KnTZEAT4I2cUSiB9pSFHH7DPA.jpg?width=1001&height=1300" alt="CTA">
+    </div>
+    <div class="photo-mosaic-track photo-mosaic-track--right">
+      <img src="https://framerusercontent.com/images/ZEMQTEzDjqO7ZT8nKr4cNbFTORI.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/mwmo08TVx3artpCqsscgFIheLY.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/5wL3iCih4Tejtmv1KagWon0Oic.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/ZEMQTEzDjqO7ZT8nKr4cNbFTORI.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/mwmo08TVx3artpCqsscgFIheLY.jpg?width=1001&height=1300" alt="CTA">
+      <img src="https://framerusercontent.com/images/5wL3iCih4Tejtmv1KagWon0Oic.jpg?width=1001&height=1300" alt="CTA">
+    </div>
+  </div>
+
+  <!-- CHECKERED DIVIDER -->
+  <div class="checker-divider"></div>
+
+  <!-- MURAL TESTIMONIALS (EXPANDED) -->
+  <section class="testimonials testimonials-section">
+     <div class="container fade-up testimonials-container">
+       <h2 class="testimonials-title">Truly Loved by People Like You</h2>
+       
+       <!-- Scrapbook Mural -->
+       <div class="scrapbook-mural">
+         
+         <!-- Testimonial 1 (Yellow  — Sneha) -->
+         <div class="scrap-item scrap-note-yellow zoom-in">
+           <img src="https://framerusercontent.com/images/btsbKfzzPlRV8WQJhfav9CtSiTI.png?width=123&height=120" alt="Pin" class="scrap-pin scrap-pin-red">
+           <p class="scrap-text">"I'm not usually a dessert person, but that Nutella pizza changed my life. Unreal!"</p>
+           <p class="scrap-author">Sneha T., New York</p>
+         </div>
+
+         <!-- Testimonial 2 (Pink — Mark) -->
+         <div class="scrap-item scrap-note-pink zoom-in">
+           <img src="https://framerusercontent.com/images/Rk7HQIg1SP5swWnxS3EfMMMpMF8.png?width=339&height=158" alt="Tape" class="scrap-tape scrap-tape-top">
+           <p class="scrap-text">"The best crust in town — crispy on the outside, soft inside. I dream about their Paneer Tandoori pizza!"</p>
+           <p class="scrap-author">Mark, Vermont</p>
+         </div>
+
+         <!-- Polaroid 1 (center-left) -->
+         <div class="scrap-item scrap-polaroid scrap-polaroid-1 zoom-in">
+           <img src="https://framerusercontent.com/images/dwrdJeSEiBD6y48fsU2YKWv1bNM.png?width=413&height=199" alt="Tape" class="scrap-tape scrap-tape-top">
+           <img src="https://framerusercontent.com/images/kUtJOcwrFytVT1nzfKIAGIwks.jpg?width=1000&height=1000" alt="Pizza" class="scrap-photo">
+         </div>
+
+         <!-- Testimonial 3 (Blue — Amanda) -->
+         <div class="scrap-item scrap-note-blue zoom-in">
+           <img src="https://framerusercontent.com/images/btsbKfzzPlRV8WQJhfav9CtSiTI.png?width=123&height=120" alt="Pin" class="scrap-pin scrap-pin-blue" style="filter: hue-rotate(180deg) saturate(3);">
+           <p class="scrap-text">"Tried the BBQ Chicken Blaze and now I can't go back to regular pizza. It's dangerously good."</p>
+           <p class="scrap-author">Amanda Reed., Tokyo</p>
+         </div>
+
+         <!-- Testimonial 4 (Green — Billy) -->
+         <div class="scrap-item scrap-note-green zoom-in">
+           <img src="https://framerusercontent.com/images/Rk7HQIg1SP5swWnxS3EfMMMpMF8.png?width=339&height=158" alt="Tape" class="scrap-tape scrap-tape-top-right">
+           <p class="scrap-text">"Fast delivery, super fresh, and piping hot! Their combo meal is a weekend ritual for me."</p>
+           <p class="scrap-author">Billy Vasquez., California</p>
+         </div>
+
+         <!-- Polaroid 2 (bottom center) -->
+         <div class="scrap-item scrap-polaroid scrap-polaroid-2 zoom-in">
+           <img src="https://framerusercontent.com/images/btsbKfzzPlRV8WQJhfav9CtSiTI.png?width=123&height=120" alt="Pin" class="scrap-pin scrap-pin-red">
+           <img src="https://framerusercontent.com/images/b18RNrreSzHWiem0CCgicgJmK0.jpg?width=800&height=850" alt="Pizza" class="scrap-photo">
+         </div>
+
+       </div>
+     </div>
+  </section>
+
+  <!-- PROMOTIONAL MARQUEE -->
+  <div class="promo-marquee">
+    <div class="promo-marquee-content">
+      <div class="promo-item">🍕 Free Garlic Bread with Large Pizza!</div>
+      <div class="promo-item">🍕 Buy 1 Get 1 Free Every Wednesday!</div>
+      <div class="promo-item">🍕 Flat 20% Off on First Online Order!</div>
+      <div class="promo-item">🍕 Weekend Combo – 2 Large Pizzas @ $25!</div>
+      <div class="promo-item">🍕 Free Garlic Bread with Large Pizza!</div>
+      <div class="promo-item">🍕 Buy 1 Get 1 Free Every Wednesday!</div>
+      <div class="promo-item">🍕 Flat 20% Off on First Online Order!</div>
+      <div class="promo-item">🍕 Weekend Combo – 2 Large Pizzas @ $25!</div>
+    </div>
+  </div>
+
+  <!-- UBER EATS MARQUEE -->
+  <div class="uber-marquee-wrapper">
+    <div class="uber-marquee-content">
+      <span><span class="font-heading"> - </span> <span class="font-sans">Uber <span class="uber-green">Eats</span></span> <span class="font-heading"> Order - </span></span>
+      <span><span class="font-sans">Uber <span class="uber-green">Eats</span></span> <span class="font-heading"> Order - </span></span>
+      <span><span class="font-sans">Uber <span class="uber-green">Eats</span></span> <span class="font-heading"> Order - </span></span>
+      <span><span class="font-sans">Uber <span class="uber-green">Eats</span></span> <span class="font-heading"> Order - </span></span>
+      <span><span class="font-sans">Uber <span class="uber-green">Eats</span></span> <span class="font-heading"> Order - </span></span>
+      <span><span class="font-sans">Uber <span class="uber-green">Eats</span></span> <span class="font-heading"> Order - </span></span>
+      <span><span class="font-sans">Uber <span class="uber-green">Eats</span></span> <span class="font-heading"> Order - </span></span>
+      <span><span class="font-sans">Uber <span class="uber-green">Eats</span></span> <span class="font-heading"> Order - </span></span>
+    </div>
+  </div>
+
+  <!-- FINAL FOOTER -->
+  <footer class="final-footer">
+    <div class="container final-footer-container">
+      
+      <div class="footer-logo-wrapper">
+        <img src="https://framerusercontent.com/images/YuRHdEkWRtjYkQnF4dSImfFAE.svg" alt="Slice Town" class="footer-logo-main">
+      </div>
+      
+      <h2 class="footer-ready-title">Ready to Grab a<br>Slice of Happiness?</h2>
+      
+      <div class="footer-action-buttons">
+        <a href="#reservation" class="btn-yellow-brutal">Reserve a Table</a>
+        <a href="#menu" class="btn-white-brutal">View Menu</a>
+      </div>
+      
+      <div class="footer-social-grid">
+        <a href="#" class="social-box">
+          <span class="icon-square icon-facebook">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" fill="white"/></svg>
+          </span>
+          Facebook
+        </a>
+        <a href="#" class="social-box">
+          <span class="icon-square icon-instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="white" d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.057 1.405.057 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.057-4.122.057-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.416-1.363-.466-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.466-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.25a1.25 1.25 0 1 0-2.5 0 1.25 1.25 0 0 0 2.5 0zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
+          </span>
+          Instagram
+        </a>
+        <a href="#" class="social-box">
+          <span class="icon-square icon-tiktok">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M12.53.02C13.84 0 15.14.01 16.44.06c.14 1.7.99 3.19 2.37 4.07.13.08.31.14.42.22v3.74c-1.3-.09-2.57-.42-3.7-.99v6.86c0 4.19-3.9 7.42-8.08 6.55-3.32-.69-5.69-3.9-5.26-7.38.38-3.06 2.94-5.46 6.01-5.71.18-.01.35-.02.53-.02v3.83c-1.12.06-2.14.85-2.4 1.95-.34 1.48.91 2.93 2.41 2.76 1.05-.12 1.83-1.05 1.81-2.11v-13.8z"/></svg>
+          </span>
+          Tiktok
+        </a>
+        <a href="#" class="social-box">
+          <span class="icon-square icon-twitter">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="black"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+          </span>
+          Twitter/X
+        </a>
+      </div>
+      
+      <p class="footer-credits">Designed by <span class="text-orange">Webestica</span>, Powered by <span class="text-orange">Framer</span></p>
+      <p class="footer-links"><a href="#">Privacy Policy</a> • <a href="#">Terms & Conditions</a></p>
+      
+    </div>
+  </footer>
+
+  <!-- CHECKERED DIVIDER BOTTOM -->
+  <div class="checker-divider" style="height: 15px; margin-top: 20px;"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
